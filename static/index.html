@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBB Agentic Harness</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <h1>☤ CBB Agentic Harness</h1>
+  <span>Chinese Black Box — Information-Theoretic TCM Engine</span>
+</header>
+
+<div class="container">
+
+  <aside>
+    <div class="panel">
+      <h2>Input / Sensors</h2>
+      <label>Subjective Warmth <span class="metric" id="v-warmth">0.50</span></label>
+      <input type="range" id="warmth" min="0" max="100" value="50">
+
+      <label>Skin Temp (°C) <span class="metric" id="v-temp">36.5</span></label>
+      <input type="range" id="temp" min="340" max="400" value="365">
+
+      <label>Pulse Rate <span class="metric" id="v-pulse">72</span></label>
+      <input type="range" id="pulse" min="40" max="140" value="72">
+
+      <label>Voice Stress <span class="metric" id="v-stress">0.50</span></label>
+      <input type="range" id="stress" min="0" max="100" value="50">
+
+      <label>Posture Tension <span class="metric" id="v-tension">0.50</span></label>
+      <input type="range" id="tension" min="0" max="100" value="50">
+
+      <label>Mood <span class="metric" id="v-mood">0.50</span></label>
+      <input type="range" id="mood" min="0" max="100" value="50">
+
+      <label>Energy <span class="metric" id="v-energy">0.50</span></label>
+      <input type="range" id="energy" min="0" max="100" value="50">
+
+      <label>Sleep Quality <span class="metric" id="v-sleep">0.50</span></label>
+      <input type="range" id="sleep" min="0" max="100" value="50">
+
+      <label>Digestion <span class="metric" id="v-digestion">0.50</span></label>
+      <input type="range" id="digestion" min="0" max="100" value="50">
+
+      <div class="row">
+        <button onclick="runDiagnosis()">Run Diagnosis</button>
+        <button class="secondary" onclick="resetHarness()">Reset</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>LLM Observer</h2>
+      <textarea id="observer-query" placeholder="Describe symptoms or ask the observer..."></textarea>
+      <button onclick="sendObserverQuery()">Ask Observer</button>
+      <div id="observer-chat" class="chat-log hidden"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="row">
+      <div class="col panel">
+        <h2>Polarity Vector</h2>
+        <div class="metric"><span>Yang (Activity)</span><span id="val-yang">0.50</span></div>
+        <div class="bar-track"><div id="bar-yang" class="bar-fill yang" style="width:50%"></div></div>
+        <div class="metric"><span>Yin (Structivity)</span><span id="val-yin">0.50</span></div>
+        <div class="bar-track"><div id="bar-yin" class="bar-fill yin" style="width:50%"></div></div>
+      </div>
+
+      <div class="col panel">
+        <h2>8 Guiding Criteria</h2>
+        <label class="metric">Extima <span id="val-extima">0.50</span></label>
+        <div class="bar-track"><div id="bar-extima" class="bar-fill cyan" style="width:50%"></div></div>
+        <label class="metric">Calor <span id="val-calor">0.50</span></label>
+        <div class="bar-track"><div id="bar-calor" class="bar-fill yang" style="width:50%"></div></div>
+        <label class="metric">Repletio <span id="val-repletio">0.50</span></label>
+        <div class="bar-track"><div id="bar-repletio" class="bar-fill gold" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col panel">
+        <h2>Daoist Pattern</h2>
+        <div class="hexagram" id="hex-name">—</div>
+        <div class="hex-lines" id="hex-lines"></div>
+        <div id="hex-interpretation" class="interpretation">Awaiting first diagnostic cycle...</div>
+      </div>
+
+      <div class="col panel">
+        <h2>System State</h2>
+        <p style="font-size:0.8rem; margin-bottom:0.5rem;">
+          Bifurcation Level: <span id="badge-bifurcation" class="badge level-0">Equilibrium</span>
+        </p>
+        <p style="font-size:0.8rem; margin-bottom:0.5rem;">
+          Orthopathy: <span id="val-orthopathy">0.70</span>
+          &nbsp;|&nbsp;
+          Heteropathy: <span id="val-heteropathy">0.30</span>
+        </p>
+        <p style="font-size:0.8rem; margin-bottom:0.5rem;">
+          Matched Orbis: <span id="val-orbis" style="color:var(--cyan)">—</span>
+        </p>
+        <p style="font-size:0.8rem;">
+          Path Length: <span id="val-path">0</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Treatment Plan</h2>
+      <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:0.5rem;">Intensity: <span id="val-intensity" style="color:var(--gold)">0.0</span></p>
+      <div id="points-list" class="points-list"><span style="font-size:0.75rem; color:var(--text-dim)">No data yet.</span></div>
+      <ul id="advice-list" class="advice-list"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Diagnostic Path</h2>
+      <table class="path-table">
+        <thead><tr><th>#</th><th>Time</th><th>Yang</th><th>Dominant</th><th>Orbis</th></tr></thead>
+        <tbody id="path-body"><tr><td colspan="5" style="text-align:center">—</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
